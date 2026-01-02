@@ -24,13 +24,13 @@
  "(eq x y) is true if and only if x and y are the same identical object
 eq is like comparing pointers in c.  If the values are EQ, any non-nil
 value may be returned."
- (should (eq ___ (eq 'a 'a)))
- (should (eq ___ (eq 3 3)))
- (should (eq ___ (eq 3 3.0)))
- (should (eq ___ (eq '(1 2) '(1 2))))
- (should (eq ___ (eq "Foo" "Foo")))
- (should (eq ___ (eq "Foo" (copy-seq "Foo"))))
- (should (eq ___ (eq "FOO" "Foo"))))
+ (should (eq t (eq 'a 'a)))
+ (should (eq t (eq 3 3)))
+ (should (eq nil (eq 3 3.0)))
+ (should (eq nil (eq '(1 2) '(1 2))))
+ (should (eq nil (eq "Foo" "Foo")))
+ (should (eq nil (eq "Foo" (cl-copy-seq "Foo"))))
+ (should (eq nil (eq "FOO" "Foo"))))
 
 
 (elisp-koans/deftest
@@ -38,15 +38,15 @@ value may be returned."
  "(eql x y) is true if (eq x y) also it is true if x and y are
 numeric of the same type and represent the same number.
 (eql x y) also if x and y are the same characters."
- (should (eq ___ (eql 'a 'a)))
- (should (eq ___ (eql 3 3)))
- (should (eq ___ (eql 3 3.0)))
- (should (eq ___ (eql '(1 2) '(1 2))))
- (should (eq ___ (eql '(a b) '(a b))))
- (should (eq ___ (eql ?S ?S)))
- (should (eq ___ (eql "Foo" "Foo")))
- (should (eq ___ (eql "Foo" (copy-seq "Foo"))))
- (should (eq ___ (eql "FOO" "Foo"))))
+ (should (eq t (eql 'a 'a)))
+ (should (eq t (eql 3 3)))
+ (should (eq nil (eql 3 3.0)))
+ (should (eq nil (eql '(1 2) '(1 2))))
+ (should (eq nil (eql '(a b) '(a b))))
+ (should (eq t (eql ?S ?S)))
+ (should (eq nil (eql "Foo" "Foo")))
+ (should (eq nil (eql "Foo" (cl-copy-seq "Foo"))))
+ (should (eq nil (eql "FOO" "Foo"))))
 
 
 (elisp-koans/deftest
